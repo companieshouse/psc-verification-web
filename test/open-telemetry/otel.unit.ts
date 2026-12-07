@@ -6,11 +6,18 @@ import { PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
 
 // Mock OpenTelemetry dependencies
 jest.mock("@opentelemetry/sdk-node");
-jest.mock("@opentelemetry/exporter-trace-otlp-proto");
-jest.mock("@opentelemetry/exporter-metrics-otlp-proto");
-jest.mock("@opentelemetry/sdk-metrics");
+// Explicit factories: the 0.302 exporters re-export via a getter over a platform-conditional import, which automock cannot resolve to a constructor
+jest.mock("@opentelemetry/exporter-trace-otlp-proto", () => ({ OTLPTraceExporter: jest.fn() }));
+jest.mock("@opentelemetry/exporter-metrics-otlp-proto", () => ({ OTLPMetricExporter: jest.fn() }));
+jest.mock("@opentelemetry/sdk-metrics", () => ({
+    ...jest.requireActual("@opentelemetry/sdk-metrics"),
+    PeriodicExportingMetricReader: jest.fn()
+}));
 jest.mock("@opentelemetry/baggage-span-processor");
-jest.mock("@opentelemetry/sdk-trace-node");
+jest.mock("@opentelemetry/sdk-trace", () => ({
+    ...jest.requireActual("@opentelemetry/sdk-trace"),
+    BatchSpanProcessor: jest.fn()
+}));
 
 describe("otel.ts", () => {
 
@@ -36,7 +43,7 @@ describe("otel.ts", () => {
 
         expect(NodeSDK).toHaveBeenCalledWith({
             spanProcessors: expect.any(Array),
-            metricReader: expect.any(PeriodicExportingMetricReader),
+            metricReaders: [expect.any(PeriodicExportingMetricReader)],
             instrumentations: expect.any(Array)
         });
     });
