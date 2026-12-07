@@ -5,7 +5,7 @@
     "main": "dist/httpServer.js",
     "engines": {
         "node": ">=24.0.0",
-        "npm": ">=10"
+        "npm": ">=12"
     },
     "scripts": {
         "prebuild": "rm -rf ./dist",
@@ -128,6 +128,7 @@
         "@opentelemetry/instrumentation-tedious": "0.45.1",
         "node-forge": "1.4.4",
         "deepmerge": "4.1.1",
+        "glob": "14.0.6",
         "gaxios": {
             "rimraf": {
                 "glob": "14.0.6"
