@@ -5,7 +5,7 @@ import { OTLPMetricExporter } from "@opentelemetry/exporter-metrics-otlp-proto";
 import { PeriodicExportingMetricReader } from "@opentelemetry/sdk-metrics";
 import openTelemetryConfig from "./open-telemetry/openTelemetryConfig";
 import { ALLOW_ALL_BAGGAGE_KEYS, BaggageSpanProcessor } from "@opentelemetry/baggage-span-processor";
-import { BatchSpanProcessor } from "@opentelemetry/sdk-trace-node";
+import { BatchSpanProcessor } from "@opentelemetry/sdk-trace";
 
 const traceExporter = new OTLPTraceExporter({
     url: openTelemetryConfig.otel?.traceExporterUrl,
@@ -14,15 +14,17 @@ const traceExporter = new OTLPTraceExporter({
 const sdk = new NodeSDK({
     spanProcessors: [
         new BaggageSpanProcessor(ALLOW_ALL_BAGGAGE_KEYS),
-        new BatchSpanProcessor(traceExporter)
+        new BatchSpanProcessor({ exporter: traceExporter })
     ],
 
-    metricReader: new PeriodicExportingMetricReader({
-        exporter: new OTLPMetricExporter({
-            url: openTelemetryConfig.otel?.metricsExporterUrl,
-            headers: {}
+    metricReaders: [
+        new PeriodicExportingMetricReader({
+            exporter: new OTLPMetricExporter({
+                url: openTelemetryConfig.otel?.metricsExporterUrl,
+                headers: {}
+            })
         })
-    }),
+    ],
     instrumentations: [getNodeAutoInstrumentations()]
 });
 
