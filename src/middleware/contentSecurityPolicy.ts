@@ -12,7 +12,6 @@ const prepareCSPConfig = (nonce: string): HelmetOptions => {
     const ONE_YEAR_SECONDS = 31536000;
     const CHS_URL = env.CHS_URL;
     const HTTP_CHS_URL: string = CHS_URL.replace(/^https:\/\//, "http://");
-    const DS_SCRIPT_HASH = "'sha256-GUQ5ad8JK5KmEWmROf3LZd9ge94daqNvd8xy9YS1iDw='";
 
     return {
         contentSecurityPolicy: {
@@ -33,8 +32,7 @@ const prepareCSPConfig = (nonce: string): HelmetOptions => {
                 scriptSrc: [
                     NONCE,
                     CDN,
-                    PIWIK_URL,
-                    DS_SCRIPT_HASH
+                    PIWIK_URL
                 ],
                 manifestSrc: [CDN],
                 objectSrc: ["'none'"]
