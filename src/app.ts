@@ -94,7 +94,6 @@ njk.addGlobal("PIWIK_URL", process.env.PIWIK_URL);
 njk.addGlobal("PiwikGoalIds", PiwikGoalIds);
 njk.addGlobal("verifyIdentityLink", process.env.VERIFY_IDENTITY_LINK);
 njk.addGlobal("govukFrontendVersion", getGOVUKFrontendVersion());
-njk.addGlobal("govukRebrand", true);
 
 // if app is behind a front-facing proxy, and to use the X-Forwarded-* headers to determine the connection and the IP address of the client
 app.enable("trust proxy");
