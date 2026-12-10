@@ -53,7 +53,6 @@ const prepareCSPConfig = (nonce: string): HelmetOptions => {
 export const cspMiddleware: RequestHandler = (req, res, next) => {
     const nonce = uuidv4();
     const cspConfig = prepareCSPConfig(nonce);
-    res.locals.nonce = nonce;
     res.locals.cspNonce = nonce;
     helmet(cspConfig)(req, res, next);
 };
