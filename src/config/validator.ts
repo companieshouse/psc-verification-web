@@ -92,7 +92,7 @@ const intValidator = strValidator
     .map<string>((s) => s.trim())
     .map<number>((s) => {
         const num = Number(s);
-        if (isNaN(num) || num % 1 !== 0) {
+        if (Number.isNaN(num) || num % 1 !== 0) {
             throw new Error(`'${s}' is not a valid integer.`);
         }
         return num;
@@ -101,8 +101,8 @@ const intValidator = strValidator
 const numberValidator = strValidator
     .map<string>((s) => s.trim())
     .map<number>((s) => {
-        const num = parseFloat(s);
-        if (isNaN(num)) {
+        const num = Number.parseFloat(s);
+        if (Number.isNaN(num)) {
             throw new Error(`'${s}' is not a valid number.`);
         }
         return num;
@@ -136,8 +136,8 @@ const emailValidator = strValidator
 const portValidator = strValidator
     .map<string>((s) => s.trim())
     .map<number>((s) => {
-        const port = parseInt(s);
-        if (isNaN(port) || port < 0 || port > 65535) {
+        const port = Number.parseInt(s);
+        if (Number.isNaN(port) || port < 0 || port > 65535) {
             throw new Error(`'${s}' is not a valid port number.`);
         }
         return port;
