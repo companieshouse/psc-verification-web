@@ -10,5 +10,5 @@ export const sessionMiddleware = SessionMiddleware({
     cookieName: env.COOKIE_NAME,
     cookieSecret: env.COOKIE_SECRET,
     cookieSecureFlag: undefined,
-    cookieTimeToLiveInSeconds: parseInt(env.DEFAULT_SESSION_EXPIRATION, 10)
+    cookieTimeToLiveInSeconds: Number.parseInt(env.DEFAULT_SESSION_EXPIRATION, 10)
 }, sessionStore, true);

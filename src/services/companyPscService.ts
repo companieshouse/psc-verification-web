@@ -56,7 +56,7 @@ export const getCompanyPscList = async (request: Request, companyNumber: string)
     let companyPscsSdkResponse: Resource<CompanyPersonsWithSignificantControl>;
     let allItems: CompanyPersonWithSignificantControl[] = [];
     let startIndex = 0;
-    const itemsPerPage = process.env.PSC_DATA_API_FETCH_SIZE ? parseInt(process.env.PSC_DATA_API_FETCH_SIZE, 10) : 100;
+    const itemsPerPage = process.env.PSC_DATA_API_FETCH_SIZE ? Number.parseInt(process.env.PSC_DATA_API_FETCH_SIZE, 10) : 100;
 
     do {
         const headers = extractRequestIdHeader(request);
