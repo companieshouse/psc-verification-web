@@ -21,8 +21,12 @@ module.exports = {
         "**/test/**/*.int.[jt]s"
     ],
     transform: {
-        "^.+\\.tsx?$": ["ts-jest", { diagnostics: false }]
+        "^.+\\.tsx?$": ["ts-jest", { diagnostics: false }],
+        "^.+/node_modules/css-what/.+\\.js$": ["ts-jest", { diagnostics: false, tsconfig: { allowJs: true, module: "commonjs", esModuleInterop: true } }]
     },
+    transformIgnorePatterns: [
+        "/node_modules/(?!css-what/)"
+    ],
     globalSetup: "./test/global.setup.ts",
     moduleNameMapper: {
         "^axios$": require.resolve("axios")
