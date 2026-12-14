@@ -99,7 +99,7 @@
     </form>
 
     <script src="{{cdnHost}}/javascripts/app/uvid-live-formatter.js"></script>
-    <script nonce={{ nonce | dump | safe }}>
+    <script nonce={{ cspNonce | dump | safe }}>
       window.UVID_INPUT_ID = 'personalCode';
     </script>
 
